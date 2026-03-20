@@ -1,26 +1,302 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   LENT APP THEME - Dark Dramatic Design
+   Inspired by stannwomen.org
+   ============================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Font families */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-script: var(--font-dancing);
+
+  /* Radius scale */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Pillar colors */
+  --color-prayer: #8B5CF6;
+  --color-prayer-muted: hsla(263, 70%, 50%, 0.15);
+  --color-prayer-glow: hsla(263, 80%, 60%, 0.2);
+  --color-fasting: #D97706;
+  --color-fasting-muted: hsla(38, 70%, 50%, 0.15);
+  --color-fasting-glow: hsla(38, 80%, 50%, 0.2);
+  --color-almsgiving: #059669;
+  --color-almsgiving-muted: hsla(160, 70%, 40%, 0.15);
+  --color-almsgiving-glow: hsla(160, 80%, 40%, 0.2);
+
+  /* Glow */
+  --color-glow: var(--glow);
+
+  /* Chart colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Glow shadows */
+  --shadow-glow-sm: 0 0 15px hsla(263, 80%, 60%, 0.08);
+  --shadow-glow: 0 0 30px hsla(263, 80%, 60%, 0.12);
+  --shadow-glow-lg: 0 0 50px hsla(263, 80%, 60%, 0.18);
+  --shadow-glow-prayer: 0 0 20px hsla(263, 80%, 60%, 0.15);
+  --shadow-glow-fasting: 0 0 20px hsla(38, 80%, 50%, 0.15);
+  --shadow-glow-almsgiving: 0 0 20px hsla(160, 80%, 40%, 0.15);
+  --shadow-card-dark: 0 4px 30px hsla(211, 70%, 5%, 0.5);
+
+  /* Animations */
+  --animate-fade-in: fadeIn 400ms ease-out;
+  --animate-slide-up: slideUp 300ms ease-out;
+  --animate-shimmer: shimmer 1.5s ease-in-out infinite;
+  --animate-glow-pulse: glowPulse 3s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================
+   LIGHT MODE (Secondary)
+   Morning light through stained glass
+   ============================================ */
+:root {
+  --radius: 0.75rem;
+  --background: #FAF7F2;
+  --foreground: #1A1A2E;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A2E;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A2E;
+  --primary: #5B21B6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F3EDE5;
+  --secondary-foreground: #1A1A2E;
+  --muted: #F3EDE5;
+  --muted-foreground: #6B6B80;
+  --accent: #EDE5D8;
+  --accent-foreground: #1A1A2E;
+  --destructive: #DC2626;
+  --border: #E8DFD3;
+  --input: #E8DFD3;
+  --ring: #5B21B6;
+  --glow: transparent;
+  --chart-1: #8B5CF6;
+  --chart-2: #D97706;
+  --chart-3: #059669;
+  --chart-4: #2563EB;
+  --chart-5: #DC2626;
+  --sidebar: #FAF7F2;
+  --sidebar-foreground: #1A1A2E;
+  --sidebar-primary: #5B21B6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EDE5D8;
+  --sidebar-accent-foreground: #1A1A2E;
+  --sidebar-border: #E8DFD3;
+  --sidebar-ring: #5B21B6;
+}
+
+/* ============================================
+   DARK MODE (Primary & Default)
+   A contemplative chapel at night
+   ============================================ */
+.dark {
+  --background: #080B12;
+  --foreground: #F0EBE3;
+  --card: hsla(211, 70%, 9%, 0.75);
+  --card-foreground: #F0EBE3;
+  --popover: #0F1219;
+  --popover-foreground: #F0EBE3;
+  --primary: #8B5CF6;
+  --primary-foreground: #FFFFFF;
+  --secondary: hsla(211, 40%, 14%, 0.6);
+  --secondary-foreground: #F0EBE3;
+  --muted: hsla(211, 40%, 12%, 0.6);
+  --muted-foreground: #8B8BA8;
+  --accent: hsla(263, 50%, 25%, 0.4);
+  --accent-foreground: #F0EBE3;
+  --destructive: #EF4444;
+  --border: hsla(211, 20%, 20%, 0.3);
+  --input: hsla(211, 20%, 20%, 0.4);
+  --ring: #8B5CF6;
+  --glow: hsla(263, 80%, 60%, 0.08);
+  --chart-1: #A78BFA;
+  --chart-2: #FBBF24;
+  --chart-3: #34D399;
+  --chart-4: #60A5FA;
+  --chart-5: #F87171;
+  --sidebar: hsla(211, 70%, 6%, 0.95);
+  --sidebar-foreground: #F0EBE3;
+  --sidebar-primary: #8B5CF6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: hsla(263, 50%, 25%, 0.3);
+  --sidebar-accent-foreground: #F0EBE3;
+  --sidebar-border: hsla(211, 20%, 20%, 0.2);
+  --sidebar-ring: #8B5CF6;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px hsla(263, 80%, 60%, 0.08); }
+  50% { box-shadow: 0 0 30px hsla(263, 80%, 60%, 0.16); }
+}
+
+/* ============================================
+   GLASSMORPHISM UTILITIES
+   ============================================ */
+.glass-card {
+  background: hsla(211, 70%, 9%, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsla(211, 20%, 30%, 0.15);
+}
+
+.glass-header {
+  background: hsla(211, 70%, 6%, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-nav {
+  background: hsla(211, 70%, 6%, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ============================================
+   AMBIENT GLOW EFFECTS
+   ============================================ */
+.ambient-glow {
+  position: relative;
+}
+
+.ambient-glow::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    ellipse at center,
+    hsla(263, 80%, 60%, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================
+   HERO OVERLAY
+   ============================================ */
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    hsla(211, 70%, 5%, 0.85) 0%,
+    hsla(211, 70%, 5%, 0.6) 50%,
+    hsla(211, 70%, 5%, 0.9) 100%
+  );
+}
+
+/* ============================================
+   PILLAR GLOW BORDERS
+   ============================================ */
+.pillar-border-prayer {
+  border-left: 3px solid #8B5CF6;
+  box-shadow: -4px 0 15px hsla(263, 80%, 60%, 0.2);
+}
+
+.pillar-border-fasting {
+  border-left: 3px solid #D97706;
+  box-shadow: -4px 0 15px hsla(38, 80%, 50%, 0.2);
+}
+
+.pillar-border-almsgiving {
+  border-left: 3px solid #059669;
+  box-shadow: -4px 0 15px hsla(160, 80%, 40%, 0.2);
+}
+
+/* ============================================
+   SAFE AREA (Capacitor / iOS)
+   ============================================ */
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-left { padding-left: env(safe-area-inset-left); }
+.safe-right { padding-right: env(safe-area-inset-right); }
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR STYLING (Dark Mode)
+   ============================================ */
+.dark ::-webkit-scrollbar { width: 6px; }
+.dark ::-webkit-scrollbar-track { background: transparent; }
+.dark ::-webkit-scrollbar-thumb { background: hsla(211, 20%, 30%, 0.4); border-radius: 3px; }
+.dark ::-webkit-scrollbar-thumb:hover { background: hsla(211, 20%, 40%, 0.6); }
